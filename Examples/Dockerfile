@@ -20,10 +20,10 @@ RUN dotnet publish ./GroupDocs.Signature.Examples.CSharp.Net10/GroupDocs.Signatu
 
 FROM mcr.microsoft.com/dotnet/runtime:10.0
 
-# libgdiplus for the image operations of GroupDocs.Signature on Linux, and the fonts the examples use
+# Fonts for the examples (GroupDocs.Signature 26.12 and later do not need libgdiplus)
 RUN apt-get update \
     && echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y libgdiplus libc6-dev fontconfig ttf-mscorefonts-installer \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y fontconfig libfreetype6 ttf-mscorefonts-installer \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /examples

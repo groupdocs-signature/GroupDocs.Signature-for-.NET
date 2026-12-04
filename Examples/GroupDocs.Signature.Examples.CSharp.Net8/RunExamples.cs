@@ -25,6 +25,10 @@ namespace GroupDocs.Signature.Examples.CSharp
 
             #region Common
             GetSupportedFileFormats.Run();
+            //Get the file type for a file extension
+            GetFileTypeFromExtension.Run();
+            //List barcode and QR code types with their names and indexes
+            ListBarcodeAndQrCodeTypes.Run();
             #endregion
 
             #region Document Preview
@@ -213,12 +217,16 @@ namespace GroupDocs.Signature.Examples.CSharp
             SaveWordProcessingWithOoxmlCompliance.Run();
 
             SaveDocumentWithPassword.Run();
+            //Sign PDF document digitally and protect it with passwords
+            SaveDigitallySignedPdfWithPassword.Run();
             SaveSignedDocumentsAsImages.Run();
 
             #endregion
 
             #region Document Preview with hiding signatures
             GeneratePreviewAdvanced.Run();
+            //Generate preview of selected pages with a set image size
+            GeneratePreviewForSelectedPages.Run();
             GetDocumentInfoAdvanced.Run();
             GetDocumentProcessHistoryAdvanced.Run();
             #endregion
@@ -279,6 +287,10 @@ namespace GroupDocs.Signature.Examples.CSharp
 
             //Sign Word document with a post-quantum ML-DSA certificate
             SignWithDigitalPostQuantumCertificate.Run();
+            //Sign Pdf document with a public certificate and an external signer (CustomSignHash)
+            SignPdfWithCustomHashPublicCertificate.Run();
+            //Sign Pdf document with digital options that have no certificate
+            SignWithDigitalWithoutCertificate.Run();
 
             //Sign image with digital signature
             SignImageWithDigital.Run();
@@ -294,9 +306,13 @@ namespace GroupDocs.Signature.Examples.CSharp
 
             //Sign document with Barcode signature applying specific options
             SignWithBarcodeAdvanced.Run();
+            //Sign document with JapanPost barcode
+            SignWithJapanPostBarcode.Run();
             SignWithBarcodeTypes.Run();
             //Sign document with QR-Code signature applying specific options
             SignWithQRCodeAdvanced.Run();
+            //Sign document with QR-Code text encoded as UTF-8
+            SignWithQRCodeUtf8Text.Run();
 
             // Sign Pdf document with Form-fields
             SignPdfWithFormFieldAdvanced.Run();
@@ -358,6 +374,8 @@ namespace GroupDocs.Signature.Examples.CSharp
             SignPdfWithStandardMetadata.Run();
             SignPdfWithCustomMetadata.Run();
             SignImageWithCustomMetadata.Run();
+            //Sign image with metadata signatures and check which of them were written
+            SignImageWithMetadataResultAnalysis.Run();
             SignWithMetadataEncryptedText.Run();
             SignWithMetadataEncryptedObject.Run();
             SignWithMetadataCustomEncryptionObject.Run();
@@ -485,6 +503,10 @@ namespace GroupDocs.Signature.Examples.CSharp
 
             //Verify Pdf document digital signature by certificate subject, issuer and reason
             VerifyPdfWithDigital.Run();
+            //Verify Pdf document and list the signatures that did not match
+            VerifyPdfWithFailedList.Run();
+            //Verify Spreadsheet document digital signature by certificate subject name
+            VerifySpreadsheetWithDigitalCertificateName.Run();
 
             //Verify image with digital signature
             VerifyImageWithDigital.Run();
@@ -512,6 +534,8 @@ namespace GroupDocs.Signature.Examples.CSharp
 
             #region Updating document signatures
             UpdateTextAfterSearch.Run();
+            //Resize Pdf text signature with Update
+            UpdatePdfStampSignature.Run();
             UpdateTextById.Run();
             UpdateImageAfterSearch.Run();
             UpdateImageById.Run();

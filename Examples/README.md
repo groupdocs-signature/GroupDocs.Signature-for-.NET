@@ -15,6 +15,7 @@ The example code is in the shared project `GroupDocs.Signature.Examples.CSharp`.
 | Project | Target framework |
 | --- | --- |
 | `GroupDocs.Signature.Examples.CSharp.Framework` | .NET Framework 4.6.2 |
+| `GroupDocs.Signature.Examples.CSharp.Net48` | .NET Framework 4.8 |
 | `GroupDocs.Signature.Examples.CSharp.Net` | .NET 6 |
 | `GroupDocs.Signature.Examples.CSharp.Net8` | .NET 8 |
 | `GroupDocs.Signature.Examples.CSharp.Net10` | .NET 10 |
@@ -41,7 +42,9 @@ cd GroupDocs.Signature.Examples.CSharp.Net10/bin/Release/net10.0
 dotnet GroupDocs.Signature.Examples.CSharp.Net10.dll
 ```
 
-On Linux and macOS, GroupDocs.Signature uses System.Drawing (libgdiplus) for some image operations. Install libgdiplus and the Microsoft core fonts, as the Dockerfile does. The .NET projects already set the `System.Drawing.EnableUnixSupport` switch that this needs.
+On Linux and macOS, install the fonts your documents use (for example the Microsoft core fonts) with fontconfig, as the Dockerfile does. Since version 26.12, GroupDocs.Signature does not need libgdiplus on .NET 6, 8 and 10.
+
+Temporary limitation: on .NET Framework 4.8 and 4.6.2, digital signing of PPTX presentations fails with some certificate files, depending on how the PFX stores its private key. Other formats are not affected; .NET 6, 8 and 10 work with all certificate files.
 
 ## How to Run the Examples in Docker container?
 

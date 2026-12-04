@@ -16,13 +16,14 @@ table; format lists differ between platforms.
 dotnet add package GroupDocs.Signature
 ```
 
-**Package**: `GroupDocs.Signature` 26.9.0, a metapackage over `GroupDocs.Signature.Net462`, `.Net60`,
-`.Net80` and `.Net100`.
-**.NET TFMs**: `net462` (.NET Framework 4.6.2 or later), `net6.0`, `net8.0`, `net10.0`
-(.NET Standard 2.1 was removed in 26.9).
+**Package**: `GroupDocs.Signature` 26.12.0, a metapackage over `GroupDocs.Signature.Net462`, `.Net48`,
+`.Net60`, `.Net80` and `.Net100`.
+**.NET TFMs**: `net462` (.NET Framework 4.6.2 to 4.7.2), `net48` (.NET Framework 4.8 and 4.8.1, new in
+26.12), `net6.0`, `net8.0`, `net10.0` (.NET Standard 2.1 was removed in 26.9).
 **OS**: Windows 10 and 11, Windows Server 2016 and later; Linux and macOS with .NET 6, 8 or 10. The .NET
-Framework build runs on Windows only. On Linux and macOS install libgdiplus and the fonts your documents
-use, and set the `System.Drawing.EnableUnixSupport` switch (the .NET projects in this repository set it).
+Framework builds run on Windows only. On Linux and macOS install fontconfig and the fonts your documents
+use. Since 26.12 the .NET 6, 8 and 10 builds do not use System.Drawing, so libgdiplus and the
+`System.Drawing.EnableUnixSupport` switch are no longer needed.
 
 ## Resources
 
@@ -70,7 +71,11 @@ separate repository, not patched from this examples repo).
   `List<BaseSignature>`. Arrays do not compile.
 - Format limits: form-field signatures (`FormFieldSignOptions`) work in PDF only; DOTM, RTF, OTT, ODP,
   OTP and PowerPoint formats other than PPTX and PPTM take no certificate signature; CSV opens only
-  with `new LoadOptions(FileType.CSV)`; DJVU and PSD are not supported and CDR signing fails in 26.9.
+  with `new LoadOptions(FileType.CSV)`; DJVU and PSD are not supported. A signed CDR or CMX file is
+  saved as a TIFF image by default (26.12 and later).
+- Temporary limitation: on .NET Framework 4.8 and 4.6.2, digital signing of PPTX presentations fails
+  with some certificate files, depending on how the PFX stores its private key. Other formats are not
+  affected; .NET 6, 8 and 10 work with all certificate files.
 - Apply a licence with `License.SetLicense` before other calls. .NET has no licence environment
   variable (`GROUPDOCS_LIC_PATH` belongs to the Python package).
 - Do not claim PAdES support, or eIDAS, ESIGN or HIPAA compliance: the library provides signing and
@@ -112,7 +117,8 @@ using (Signature signature = new Signature("document.pdf"))
 }
 ```
 
-The certificate must be a PFX (PKCS#12) file with the private key. PDF digital signatures use SHA-256
+The certificate must be a PFX (PKCS#12) file with the private key. With `CustomSignHash` (PDF, 26.12+)
+a certificate without a private key is enough. PDF digital signatures use SHA-256
 unless `HashAlgorithm` (declared on `SignOptions`) selects `Sha384` or `Sha512`. `Verify` checks PDF
 signatures cryptographically.
 
@@ -144,7 +150,7 @@ using (Stream stream = File.OpenRead("license.lic"))
 In this repository, set `LicensePath` in `Examples/GroupDocs.Signature.Examples.CSharp/Constants.cs`;
 `QuickStart.SetLicenseFromFile` applies it first.
 
-**Evaluation mode** (no licence; measured on 26.9.0):
+**Evaluation mode** (no licence; measured on 26.9.0 and 26.12):
 
 - Documents of more than 2 pages are refused: `Sign`, `Search`, `Verify`, `GetDocumentInfo` and
   previews throw `GroupDocsSignatureException` ("The number of pages cannot exceed 2 in a trial
@@ -204,8 +210,8 @@ using (Signature signature = new Signature("signed.pdf"))
 
 - `Examples/GroupDocs.Signature.Examples.CSharp/` -- shared C# examples, one class per use
   case with a static `Run()` method, in `QuickStart/`, `BasicUsage/` and `AdvancedUsage/`.
-- `Examples/GroupDocs.Signature.Examples.CSharp.Framework/`, `.Net/`, `.Net8/`, `.Net10/` --
-  console projects per TFM; `RunExamples.cs` lists what runs.
+- `Examples/GroupDocs.Signature.Examples.CSharp.Framework/` (net462, packages.config), `.Net48/`
+  (net48), `.Net/`, `.Net8/`, `.Net10/` -- console projects per TFM; `RunExamples.cs` lists what runs.
 - `Examples/GroupDocs.Signature.Examples.CSharp/Resources/SampleFiles/` -- sample documents and test
   certificates; `Constants.cs` holds paths and `LicensePath`.
 - Legacy, not part of the solution: `Examples/GroupDocs.Signature.Examples.CSharp.Core/`
@@ -232,8 +238,11 @@ dotnet GroupDocs.Signature.Examples.CSharp.Net10.dll
   signatures cryptographically.
 - **External link in a document fails to resolve** -- `SkipExternalResources` defaults to
   true; whitelist the address through `LoadOptions.WhitelistedResources`.
-- **`The type initializer for 'Gdip' threw an exception`** on Linux or macOS -- install libgdiplus and
-  set `System.Drawing.EnableUnixSupport`; **`Font Arial was not found`** -- install the fonts.
+- **`The type initializer for 'Gdip' threw an exception`** on Linux or macOS -- a version before 26.12;
+  upgrade, or install libgdiplus and set `System.Drawing.EnableUnixSupport`; **`Font Arial was not
+  found`** -- install fontconfig and the fonts.
+- **PPTX digital signing fails on .NET Framework 4.8 or 4.6.2** -- a temporary limitation with some
+  certificate files; use .NET 6, 8 or 10, or another certificate file.
 
 Still stuck? Post at https://forum.groupdocs.com/c/signature/ -- the development team
 responds directly.

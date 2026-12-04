@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <Import Project="..\GroupDocs.Signature.Examples.CSharp\GroupDocs.Signature.Examples.CSharp.projitems" Label="Shared" />
+
+  <ItemGroup>
+    <PackageReference Include="GroupDocs.Signature" Version="26.12.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <!-- The Amazon S3 and Azure Blob Storage loading examples are compiled for .NET Framework only -->
+    <PackageReference Include="AWSSDK.S3" Version="3.3.110.10" />
+    <PackageReference Include="WindowsAzure.Storage" Version="9.3.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+</Project>

@@ -1,24 +1,26 @@
 # GroupDocs.Signature for .NET - code examples
 
-> Runnable C# examples for GroupDocs.Signature for .NET 26.9.0, the on-premise library (NuGet package `GroupDocs.Signature`) that adds, verifies, searches, updates and deletes text, image, digital (X.509 certificate), barcode, QR code, stamp, form field and metadata signatures in 40+ formats: PDF, Word, Excel, PowerPoint, OpenDocument, images and archives. The example projects target .NET Framework 4.6.2, .NET 6, .NET 8 and .NET 10; the library runs on Windows, Linux and macOS.
+> Runnable C# examples for GroupDocs.Signature for .NET 26.12.0, the on-premise library (NuGet package `GroupDocs.Signature`) that adds, verifies, searches, updates and deletes text, image, digital (X.509 certificate), barcode, QR code, stamp, form field and metadata signatures in 40+ formats: PDF, Word, Excel, PowerPoint, OpenDocument, images and archives. The example projects target .NET Framework 4.6.2, .NET Framework 4.8, .NET 6, .NET 8 and .NET 10; the library runs on Windows, Linux and macOS.
 
 This file is a brief for AI assistants that read, run or extend these examples. It covers .NET only: GroupDocs.Signature for Java, for Python via .NET and for Node.js via Java, and the GroupDocs.Signature Cloud REST API, have their own package names, types and syntax. The documentation pages linked below are plain Markdown; drop the `.md` suffix to get the HTML page.
 
 **Rules for AI assistants**
 
-- Install with `dotnet add package GroupDocs.Signature`. 26.9.0 is current when this file was written; check NuGet for the latest.
+- Install with `dotnet add package GroupDocs.Signature`. 26.12.0 is current when this file was written; check NuGet for the latest.
 - `Signature` holds the open document: wrap it in `using`. Open a file path or a `Stream`. `Sign` writes a new file or stream; the source document is not changed.
 - Collection parameters are `List<T>` (`List<SignOptions>`, `List<SearchOptions>`, `List<BaseSignature>`). Arrays do not compile.
 - Apply a licence with `new License().SetLicense(path)` before other calls; in these examples set `LicensePath` in `Constants.cs`. .NET has no licence environment variable.
 - Without a licence, documents of more than 2 pages are refused (`GroupDocsSignatureException`: "The number of pages cannot exceed 2 in a trial version") and search returns masked values, so `Verify` fails. Test with small documents or a temporary licence.
 - 26.9 defaults: external resources are not loaded (`LoadOptions.SkipExternalResources`; allow trusted addresses with `WhitelistedResources`); expired or not-yet-valid certificates throw unless `DigitalSignOptions.AllowExpired` / `AllowNotYetValid` is set; PDF signatures use SHA-256 (`HashAlgorithm`) and `Verify` checks them cryptographically.
-- On Linux and macOS install libgdiplus and the fonts your documents use; the .NET projects set `System.Drawing.EnableUnixSupport`. The .NET Framework project runs on Windows only.
+- On Linux and macOS install fontconfig and the fonts your documents use. Since 26.12, libgdiplus and `System.Drawing.EnableUnixSupport` are not needed. The .NET Framework projects run on Windows only.
+- Temporary limitation: on .NET Framework 4.8 and 4.6.2, digital signing of PPTX presentations fails with some certificate files, depending on how the PFX stores its private key. Other formats are not affected; .NET 6, 8 and 10 work with all certificate files.
+- 26.12 changes: preview page numbers start at 1; `SignResult.Failed` lists image metadata signatures that were not written; `VerificationResult.Failed` lists PDF signatures that did not match; each QR code type has its own `TypeIndex` (store `TypeName` instead).
 - Do not claim PAdES support, or eIDAS, ESIGN or HIPAA compliance: the library provides signing and verification primitives only.
 
 **How the examples are organized**
 
 - `Examples/GroupDocs.Signature.Examples.CSharp/` - the shared example code (C# 7.3): one class per example, each with a static `Run()` method, in `QuickStart/`, `BasicUsage/` and `AdvancedUsage/`.
-- `Examples/GroupDocs.Signature.Examples.CSharp.Framework/`, `.Net/`, `.Net8/` and `.Net10/` - console projects for .NET Framework 4.6.2, .NET 6, .NET 8 and .NET 10; `RunExamples.cs` lists the examples to run.
+- `Examples/GroupDocs.Signature.Examples.CSharp.Framework/`, `.Net48/`, `.Net/`, `.Net8/` and `.Net10/` - console projects for .NET Framework 4.6.2, .NET Framework 4.8, .NET 6, .NET 8 and .NET 10; `RunExamples.cs` lists the examples to run.
 - `Examples/GroupDocs.Signature.Examples.CSharp/Resources/SampleFiles/` - sample documents and test certificates; `Constants.cs` holds their paths and `LicensePath`.
 - Legacy, not built by the solution: `Examples/GroupDocs.Signature.Examples.CSharp.Core/` (netcoreapp3.1, GroupDocs.Signature 26.6.0) and `Demos/` (web demos on 20.1 and 21.1). Do not copy patterns from them.
 
@@ -46,12 +48,12 @@ dotnet GroupDocs.Signature.Examples.CSharp.Net10.dll
 - Word processing: DOC, DOCX, DOCM, DOT, DOTX, DOTM, RTF, ODT, OTT
 - Spreadsheets: XLS, XLSX, XLSB, XLSM, XLT, XLTX, XLTM, ODS, OTS
 - Presentations: PPT, PPTX, PPTM, PPS, PPSX, PPSM, POTX, POTM, ODP, OTP
-- Images: JPG, JPEG, PNG, APNG, BMP, GIF, TIF, TIFF, TGA, WEBP, DICOM; vector SVG, WMF, CMX
+- Images: JPG, JPEG, PNG, APNG, BMP, GIF, TIF, TIFF, TGA, WEBP, DICOM; vector SVG, WMF, CDR, CMX
 - eBook: AZW3
 - Archives: ZIP, TAR, 7Z, GZ, LZ - each document inside is processed
 - Certificate (digital) signatures: PDF; DOC, DOCX, DOCM, DOT, DOTX; XLS, XLSX, XLSB, XLSM, XLT, XLTX, XLTM; PPTX, PPTM; ODT, ODS, OTS. PNG, JPG and JPEG take an image digital signature hidden in the pixels (`ImageDigitalSignOptions`).
 - Form-field signatures (`FormFieldSignOptions`): PDF only. Metadata signatures: not on APNG, TGA, WEBP, DICOM, SVG, WMF, CMX or AZW3.
-- CSV signs only with `new LoadOptions(FileType.CSV)`; by path alone it is "not supported". DJVU and PSD are not supported, and CDR signing fails in 26.9. A signed XLT is saved with XLSX content under the .xlt name.
+- CSV signs only with `new LoadOptions(FileType.CSV)`; by path alone it is "not supported". DJVU and PSD are not supported. A signed CDR or CMX file is saved as a TIFF image by default (26.12 and later). A signed XLT is saved with XLSX content under the .xlt name.
 
 **Code patterns**
 
@@ -98,6 +100,21 @@ using (Signature signature = new Signature("sample-signed.pdf"))
 - [VerifyPdfWithDigital](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Verify/VerifyPdfWithDigital.cs): verify a PDF digital signature by certificate subject, issuer and reason
 - [ConsoleLoggingWithLogLevels](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Logging/ConsoleLoggingWithLogLevels.cs): choose which messages are logged (`SignatureSettings.LogLevel`)
 - [SignWithTextFontStyles](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Sign/SignWithTextFontStyles.cs): font styles with `SignatureFont`
+
+## Examples added for version 26.12
+
+- [SignWithQRCodeUtf8Text](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Sign/SignWithQRCodeUtf8Text.cs): QR code text with non-Latin characters written as UTF-8 (`QrCodeSignOptions.TextEncoding`)
+- [SignWithJapanPostBarcode](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Sign/SignWithJapanPostBarcode.cs): the new `BarcodeTypes.JapanPost` barcode
+- [ListBarcodeAndQrCodeTypes](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/BasicUsage/Common/ListBarcodeAndQrCodeTypes.cs): `TypeName` and `TypeIndex` of every barcode and QR code type; each QR code type has its own index
+- [GetFileTypeFromExtension](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/BasicUsage/Common/GetFileTypeFromExtension.cs): `FileType.FromExtension` returns XLTX, CDR and CMX
+- [GeneratePreviewForSelectedPages](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/DocumentPreview/GeneratePreviewForSelectedPages.cs): preview selected pages; `PageNumbers` start at 1, `Width` sets the image size
+- [SignImageWithMetadataResultAnalysis](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Sign/SignWithMetadataAdvanced/SignImageWithMetadataResultAnalysis.cs): metadata signatures that an image format cannot hold are listed in `SignResult.Failed`
+- [VerifyPdfWithFailedList](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Verify/VerifyPdfWithFailedList.cs): `VerificationResult.Failed` lists the PDF signatures that did not match
+- [VerifySpreadsheetWithDigitalCertificateName](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Verify/VerifySpreadsheetWithDigitalCertificateName.cs): verify a spreadsheet digital signature by certificate subject name
+- [SaveDigitallySignedPdfWithPassword](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Saving/SaveDigitallySignedPdfWithPassword.cs): protect a digitally signed PDF with `Password` and `PermissionsPassword`
+- [UpdatePdfStampSignature](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Update/UpdatePdfStampSignature.cs): resize a PDF stamp signature with `Update`; a text change is not applied
+- [SignPdfWithCustomHashPublicCertificate](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Sign/SignWithDigitalAdvanced/SignPdfWithCustomHashPublicCertificate.cs): sign a PDF with `CustomSignHash` and a certificate without a private key (the key stays outside, as in an HSM)
+- [SignWithDigitalWithoutCertificate](https://github.com/groupdocs-signature/GroupDocs.Signature-for-.NET/blob/master/Examples/GroupDocs.Signature.Examples.CSharp/AdvancedUsage/Sign/SignWithDigitalAdvanced/SignWithDigitalWithoutCertificate.cs): signing a PDF without a certificate fails at once with "Digital Signature requires Certificate"
 
 ## Documentation
 
