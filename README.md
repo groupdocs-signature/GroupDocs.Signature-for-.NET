@@ -5,6 +5,9 @@
 
 **Create, apply, and verify digital signatures** in documents with an advanced .NET **e-signature API**. Add electronic, barcode, QR-code, image, text, metadata, and form field signatures to **40+ document formats** including PDFs, Word, Excel, Images, and more.
 
+> **Use it from AI agents.** [GroupDocs.Signature MCP Server](https://products.groupdocs.com/signature/mcp/)
+> exposes this library to Claude, Cursor and GitHub Copilot as local tools: `dnx GroupDocs.Signature.Mcp --yes`.
+
 > ✅ Supports `create digital signature`, `esign pdf`, `sign pdf doc`, `verify signature`, and `remove signatures` features across multiple platforms.
 
 
