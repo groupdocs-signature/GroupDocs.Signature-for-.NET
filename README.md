@@ -11,6 +11,30 @@
 > ✅ Supports `create digital signature`, `esign pdf`, `sign pdf doc`, `verify signature`, and `remove signatures` features across multiple platforms.
 
 
+<!-- whats-new:start -->
+## What's New
+
+### 26.12 - released 2026-12-04
+
+- **.NET Framework 4.8 support**: Projects targeting .NET Framework 4.8 or 4.8.1 automatically receive the net48 build from NuGet with no code changes required.
+- **No libgdiplus required on Linux/macOS**: On .NET 6, .NET 8 and .NET 10 the library no longer depends on System.Drawing, so you can remove libgdiplus installation and related switches.
+- **UTF-8 encoding for QR code text**: QrCodeSignOptions.TextEncoding lets you encode non-Latin characters, symbols, emojis and mixed text as UTF-8 with an ECI header.
+- Also fixed 16 bugs.
+
+[Full release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-release-notes/) | [Package](https://www.nuget.org/packages/GroupDocs.Signature) | [Release blog post](https://blog.groupdocs.com/signature/groupdocs-signature-for-net-26-12/)
+
+### Earlier releases
+
+- **26.9** - released 2026-09-30: 6 improvements and 11 bug fixes. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-9-release-notes/)
+- **26.6** - released 2026-07-01: 3 improvements. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-6-release-notes/)
+
+### From the blog
+
+- [Sign PDFs in .NET with a Key That Never Leaves HashiCorp Vault](https://blog.groupdocs.com/signature/sign-pdf-with-hashicorp-vault-transit-csharp/) (2026-11-07)
+- [Why an AI Agent Should Not Just Say a Document Is Verified](https://blog.groupdocs.com/signature/verify-digital-signatures-ai-agent-mcp/) (2026-10-11)
+- [From Barcode to Record: Document Intake Automation with AI Agents](https://blog.groupdocs.com/signature/read-qr-barcodes-from-documents-ai-agent/) (2026-10-11)
+<!-- whats-new:end -->
+
 ## 🚀 Key Features
 
 - Add **electronic signatures** to **40+ document formats** including PDF, DOCX, XLSX, PPTX, PNG, TIFF, and more
