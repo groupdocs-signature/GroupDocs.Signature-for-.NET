@@ -9,7 +9,7 @@
   <Import Project="..\GroupDocs.Signature.Examples.CSharp\GroupDocs.Signature.Examples.CSharp.projitems" Label="Shared" />
 
   <ItemGroup>
-    <PackageReference Include="GroupDocs.Signature" Version="26.12.0" />
+    <PackageReference Include="GroupDocs.Signature" Version="26.12.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <!-- The Amazon S3 and Azure Blob Storage loading examples are compiled for .NET Framework only -->
     <PackageReference Include="AWSSDK.S3" Version="3.3.110.10" />

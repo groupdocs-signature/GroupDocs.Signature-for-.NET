@@ -1,12 +1,12 @@
 # GroupDocs.Signature for .NET - code examples
 
-> Runnable C# examples for GroupDocs.Signature for .NET 26.12.0, the on-premise library (NuGet package `GroupDocs.Signature`) that adds, verifies, searches, updates and deletes text, image, digital (X.509 certificate), barcode, QR code, stamp, form field and metadata signatures in 40+ formats: PDF, Word, Excel, PowerPoint, OpenDocument, images and archives. The example projects target .NET Framework 4.6.2, .NET Framework 4.8, .NET 6, .NET 8 and .NET 10; the library runs on Windows, Linux and macOS.
+> Runnable C# examples for GroupDocs.Signature for .NET 26.12.1, the on-premise library (NuGet package `GroupDocs.Signature`) that adds, verifies, searches, updates and deletes text, image, digital (X.509 certificate), barcode, QR code, stamp, form field and metadata signatures in 40+ formats: PDF, Word, Excel, PowerPoint, OpenDocument, images and archives. The example projects target .NET Framework 4.6.2, .NET Framework 4.8, .NET 6, .NET 8 and .NET 10; the library runs on Windows, Linux and macOS.
 
 This file is a brief for AI assistants that read, run or extend these examples. It covers .NET only: GroupDocs.Signature for Java, for Python via .NET and for Node.js via Java, and the GroupDocs.Signature Cloud REST API, have their own package names, types and syntax. The documentation pages linked below are plain Markdown; drop the `.md` suffix to get the HTML page.
 
 **Rules for AI assistants**
 
-- Install with `dotnet add package GroupDocs.Signature`. 26.12.0 is current when this file was written; check NuGet for the latest.
+- Install with `dotnet add package GroupDocs.Signature`. 26.12.1 is current when this file was written; check NuGet for the latest.
 - `Signature` holds the open document: wrap it in `using`. Open a file path or a `Stream`. `Sign` writes a new file or stream; the source document is not changed.
 - Collection parameters are `List<T>` (`List<SignOptions>`, `List<SearchOptions>`, `List<BaseSignature>`). Arrays do not compile.
 - Apply a licence with `new License().SetLicense(path)` before other calls; in these examples set `LicensePath` in `Constants.cs`. .NET has no licence environment variable.

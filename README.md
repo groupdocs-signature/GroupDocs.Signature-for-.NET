@@ -104,13 +104,13 @@ using (Signature signature = new Signature("document.pdf"))
 Install via NuGet Package Manager:
 
 ```bash
-dotnet add package GroupDocs.Signature --version 26.12.0
+dotnet add package GroupDocs.Signature --version 26.12.1
 ```
 
 Or via Package Manager Console:
 
 ```powershell
-Install-Package GroupDocs.Signature -Version 26.12.0
+Install-Package GroupDocs.Signature -Version 26.12.1
 ```
 
 Or download directly from the [Releases](https://releases.groupdocs.com/signature/net/).

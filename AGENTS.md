@@ -16,7 +16,7 @@ table; format lists differ between platforms.
 dotnet add package GroupDocs.Signature
 ```
 
-**Package**: `GroupDocs.Signature` 26.12.0, a metapackage over `GroupDocs.Signature.Net462`, `.Net48`,
+**Package**: `GroupDocs.Signature` 26.12.1, a metapackage over `GroupDocs.Signature.Net462`, `.Net48`,
 `.Net60`, `.Net80` and `.Net100`.
 **.NET TFMs**: `net462` (.NET Framework 4.6.2 to 4.7.2), `net48` (.NET Framework 4.8 and 4.8.1, new in
 26.12), `net6.0`, `net8.0`, `net10.0` (.NET Standard 2.1 was removed in 26.9).
