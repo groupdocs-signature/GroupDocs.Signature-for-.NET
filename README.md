@@ -14,14 +14,14 @@
 <!-- whats-new:start -->
 ## What's New
 
-### 26.12 - released 2026-12-04
+### 26.12.1 - released 2026-12-15
 
-- **.NET Framework 4.8 support**: Projects targeting .NET Framework 4.8 or 4.8.1 automatically receive the net48 build from NuGet with no code changes required.
-- **No libgdiplus required on Linux/macOS**: On .NET 6, .NET 8 and .NET 10 the library no longer depends on System.Drawing, so you can remove libgdiplus installation and related switches.
-- **UTF-8 encoding for QR code text**: QrCodeSignOptions.TextEncoding lets you encode non-Latin characters, symbols, emojis and mixed text as UTF-8 with an ECI header.
+- **.NET Framework 4.8 support**: Projects targeting .NET Framework 4.8 or 4.8.1 receive the new net48 build automatically from NuGet with no code changes required.
+- **UTF-8 QR code text encoding**: QR codes now preserve Chinese, Japanese and other non-Latin characters by using the new TextEncoding option to encode text as UTF-8 when needed.
+- **JapanPost barcode type added**: A new JapanPost barcode type is available and GS1 DataBar barcodes now require GS1-formatted text, otherwise signing fails with an error.
 - Also fixed 16 bugs.
 
-[Full release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-release-notes/) | [Package](https://www.nuget.org/packages/GroupDocs.Signature) | [Release blog post](https://blog.groupdocs.com/signature/groupdocs-signature-for-net-26-12/)
+[Full release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-release-notes/) | [Package](https://www.nuget.org/packages/GroupDocs.Signature)
 
 ### Earlier releases
 
@@ -30,9 +30,9 @@
 
 ### From the blog
 
+- [How to Add QR Codes to Invoices, Tickets and Certificates in .NET](https://blog.groupdocs.com/signature/qr-codes-on-pdf-invoices-tickets-payments-net/) (2026-12-11)
+- [How to Add Barcodes to PDFs in .NET: Comparing Carrier, Retail and Warehouse Codes](https://blog.groupdocs.com/signature/barcodes-on-pdf-shipping-retail-warehouse-net/) (2026-12-11)
 - [Sign PDFs in .NET with a Key That Never Leaves HashiCorp Vault](https://blog.groupdocs.com/signature/sign-pdf-with-hashicorp-vault-transit-csharp/) (2026-11-07)
-- [Why an AI Agent Should Not Just Say a Document Is Verified](https://blog.groupdocs.com/signature/verify-digital-signatures-ai-agent-mcp/) (2026-10-11)
-- [From Barcode to Record: Document Intake Automation with AI Agents](https://blog.groupdocs.com/signature/read-qr-barcodes-from-documents-ai-agent/) (2026-10-11)
 <!-- whats-new:end -->
 
 ## 🚀 Key Features
