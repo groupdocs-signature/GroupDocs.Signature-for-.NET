@@ -16,17 +16,15 @@
 
 ### 26.12.1 - released 2026-12-15
 
-- **.NET Framework 4.8 support**: Projects targeting .NET Framework 4.8 or 4.8.1 receive the new net48 build automatically from NuGet with no code changes required.
-- **UTF-8 QR code text encoding**: QR codes now preserve Chinese, Japanese and other non-Latin characters by using the new TextEncoding option to encode text as UTF-8 when needed.
-- **JapanPost barcode type added**: A new JapanPost barcode type is available and GS1 DataBar barcodes now require GS1-formatted text, otherwise signing fails with an error.
-- Also fixed 16 bugs.
+- **New README for NuGet packages**: The NuGet packages now include a README that explains getting started, runtime packages, features, formats, examples, AI agents, evaluation limits, troubleshooting and system requirements.
+- **License fix for Python via .NET**: The library now correctly handles licenses, allowing the Python via .NET package to apply its own license while still requiring a separate .NET license.
 
-[Full release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-release-notes/) | [Package](https://www.nuget.org/packages/GroupDocs.Signature)
+[Full release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-1-release-notes/) | [Package](https://www.nuget.org/packages/GroupDocs.Signature)
 
 ### Earlier releases
 
+- **26.12** - released 2026-12-04: 7 improvements and 16 bug fixes. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-12-release-notes/)
 - **26.9** - released 2026-09-30: 6 improvements and 11 bug fixes. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-9-release-notes/)
-- **26.6** - released 2026-07-01: 3 improvements. [Release notes](https://releases.groupdocs.com/signature/net/release-notes/2026/groupdocs-signature-for-net-26-6-release-notes/)
 
 ### From the blog
 
